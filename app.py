@@ -357,6 +357,25 @@ def send_submission_backup_email(
     msg["To"] = NOTIFY_EMAIL
     msg["Subject"] = f"[{action_label}] {hotel} ({code})"
 
+    extra_details = []
+    if meta_data.get("usali_info"):
+        u = meta_data["usali_info"]
+        extra_details.append(
+            f"\nDettagli Conto Economico (USALI):\n"
+            f"  Reparti attivi      : {', '.join(u.get('departments') or []) or 'Non indicati'}\n"
+            f"  Collaboratori       : {u.get('staff_size')}\n"
+            f"  Frequenza desiderata: {u.get('frequency')}\n"
+        )
+    if meta_data.get("cashflow_info"):
+        cf = meta_data["cashflow_info"]
+        extra_details.append(
+            f"\nDettagli Cash Flow & Budget:\n"
+            f"  Apertura            : {cf.get('seasonality')}\n"
+            f"  Orizzonte           : {cf.get('horizon')}\n"
+            f"  Obiettivi           : {', '.join(cf.get('goals') or []) or 'Non indicati'}\n"
+            f"  Note direzione      : {cf.get('notes') or 'Nessuna'}\n"
+        )
+
     body = (
         f"Nuova attività sul Portale Clienti Kerdari Analisi\n"
         f"==================================================\n"
@@ -368,12 +387,13 @@ def send_submission_backup_email(
         f"WhatsApp      : {meta_data.get('whatsapp') or 'Non indicato'}\n"
         f"Moduli richiesti: {', '.join(meta_data.get('modules_of_interest') or []) or 'Controllo Operativo Settimanale'}\n"
         f"File caricato : {original_filename or 'Nessun file allegato'}\n\n"
-        f"Parametri Costi:\n"
+        f"Parametri Costi Operativi:\n"
         f"  Costi fissi settimanali : €{meta_data.get('weekly_fixed')}\n"
         f"  Pulizia cambio camera   : €{meta_data.get('turnover_cost')}\n"
         f"  Riassetto giornaliero   : €{meta_data.get('stayover_cost')}\n"
         f"  Colazione + utenze      : €{meta_data.get('breakfast_util')}\n"
-        f"  Commissione POS (%)     : {meta_data.get('card_fee_pct')}%\n\n"
+        f"  Commissione POS (%)     : {meta_data.get('card_fee_pct')}%\n"
+        f"{''.join(extra_details)}\n"
         f"JSON completo (backup):\n"
         f"{json.dumps(meta_data, indent=2, ensure_ascii=False)}\n"
     )
@@ -386,6 +406,8 @@ def send_submission_backup_email(
                 "application",
                 "vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             )
+        elif ext == ".pdf":
+            maintype, subtype = "application", "pdf"
         else:
             maintype, subtype = "text", "csv"
         msg.add_attachment(
@@ -953,19 +975,105 @@ else:
                 "Numero WhatsApp", placeholder="+39 333 1234567", disabled=not reg_ww, key="reg_wa"
             )
 
-            with st.expander("⚙️ Stima iniziale Costi Fissi e Variabili (modificabile in seguito)", expanded=False):
-                rs1, rs2, rs3 = st.columns(3)
-                reg_wf = rs1.slider("Costi Fissi Settimanali (€)", 500, 25000, 4500, step=100, key="reg_wf")
-                reg_cf = rs1.slider("Commissione POS (%)", 0.0, 4.0, 1.5, step=0.1, key="reg_cf")
-                reg_tc = rs2.slider("Pulizia Cambio Camera (€)", 5.0, 50.0, 18.0, step=0.5, key="reg_tc")
-                reg_sc = rs2.slider("Riassetto Giornaliero (€)", 0.0, 20.0, 4.5, step=0.5, key="reg_sc")
-                reg_bu = rs3.slider("Colazione + Utenze (€)", 0.0, 25.0, 6.5, step=0.5, key="reg_bu")
+            # Valori di default se il modulo settimanale non è selezionato
+            reg_wf, reg_cf, reg_tc, reg_sc, reg_bu = 4500, 1.5, 18.0, 4.5, 6.5
 
+            if m_weekly:
+                with st.expander("⚙️ Parametri Controllo Settimanale (Costi Fissi e Variabili — modificabili)", expanded=False):
+                    rs1, rs2, rs3 = st.columns(3)
+                    reg_wf = rs1.slider("Costi Fissi Settimanali (€)", 500, 25000, 4500, step=100, key="reg_wf")
+                    reg_cf = rs1.slider("Commissione POS (%)", 0.0, 4.0, 1.5, step=0.1, key="reg_cf")
+                    reg_tc = rs2.slider("Pulizia Cambio Camera (€)", 5.0, 50.0, 18.0, step=0.5, key="reg_tc")
+                    reg_sc = rs2.slider("Riassetto Giornaliero (€)", 0.0, 20.0, 4.5, step=0.5, key="reg_sc")
+                    reg_bu = rs3.slider("Colazione + Utenze (€)", 0.0, 25.0, 6.5, step=0.5, key="reg_bu")
+
+            usali_info = None
+            if m_usali:
+                with st.expander("📑 Dettagli per Conto Economico Gestionale (Standard USALI)", expanded=True):
+                    u1, u2 = st.columns(2)
+                    u_depts = u1.multiselect(
+                        "Reparti attivi nella struttura",
+                        [
+                            "Camere",
+                            "Colazioni / Bar",
+                            "Ristorante",
+                            "SPA / Wellness",
+                            "Degustazioni / Vino & Olio",
+                            "Eventi / Matrimoni",
+                        ],
+                        default=["Camere", "Colazioni / Bar"],
+                        key="u_depts",
+                    )
+                    u_staff = u2.selectbox(
+                        "Numero medio collaboratori",
+                        ["1–5 persone", "6–15 persone", "16–30 persone", "Oltre 30 persone"],
+                        key="u_staff",
+                    )
+                    u_freq = st.radio(
+                        "Frequenza di reporting desiderata",
+                        ["Mensile", "Trimestrale", "Chiusura Annuale"],
+                        horizontal=True,
+                        key="u_freq",
+                    )
+                    st.caption(
+                        "Per il Conto Economico USALI sarà sufficiente condividere in seguito il bilancino di verifica "
+                        "del commercialista (anche in Excel/PDF) durante la call conoscitiva."
+                    )
+                    usali_info = {
+                        "departments": u_depts,
+                        "staff_size": u_staff,
+                        "frequency": u_freq,
+                    }
+
+            cashflow_info = None
+            if m_cashflow:
+                with st.expander("💶 Dettagli per Cash Flow, Budget & Pianificazione Finanziaria", expanded=True):
+                    cf1, cf2 = st.columns(2)
+                    cf_season = cf1.selectbox(
+                        "Tipo di apertura",
+                        ["Annuale (12 mesi)", "Stagionale (es. Aprile–Ottobre)"],
+                        key="cf_season",
+                    )
+                    cf_horizon = cf2.selectbox(
+                        "Orizzonte di pianificazione",
+                        ["6 mesi", "12 mesi", "24 mesi"],
+                        index=1,
+                        key="cf_horizon",
+                    )
+                    cf_goals = st.multiselect(
+                        "Obiettivo principale",
+                        [
+                            "Gestione liquidità in bassa stagione",
+                            "Budget & tariffe prossima stagione",
+                            "Simulazione investimenti / ristrutturazione",
+                            "Reportistica per banca / finanziamento",
+                        ],
+                        default=["Gestione liquidità in bassa stagione", "Budget & tariffe prossima stagione"],
+                        key="cf_goals",
+                    )
+                    cf_notes = st.text_area(
+                        "Note o priorità finanziarie (opzionale)",
+                        placeholder="es. Stiamo valutando una ristrutturazione o vogliamo pianificare il cash flow invernale...",
+                        height=80,
+                        key="cf_notes",
+                    )
+                    cashflow_info = {
+                        "seasonality": cf_season,
+                        "horizon": cf_horizon,
+                        "goals": cf_goals,
+                        "notes": cf_notes.strip(),
+                    }
+
+            upload_label = (
+                "Carica l'export dal tuo PMS (CSV o Excel) oppure un bilancino contabile (opzionale ora)"
+                if (m_usali or m_cashflow)
+                else "Carica l'export dal tuo PMS (CSV o Excel — così com'è, senza modificare le colonne)"
+            )
             up_col1, up_col2 = st.columns([3, 1])
             with up_col1:
                 reg_file = st.file_uploader(
-                    "Carica l'export dal tuo PMS (CSV o Excel — così com'è, senza modificare le colonne)",
-                    type=["csv", "xlsx", "xls"],
+                    upload_label,
+                    type=["csv", "xlsx", "xls", "pdf"],
                     key="reg_upload",
                 )
             with up_col2:
@@ -999,6 +1107,8 @@ else:
                         "email": reg_email.strip() if reg_we else "",
                         "whatsapp": reg_wa.strip() if reg_ww else "",
                         "modules_of_interest": selected_modules,
+                        "usali_info": usali_info,
+                        "cashflow_info": cashflow_info,
                         "weekly_fixed": reg_wf,
                         "turnover_cost": reg_tc,
                         "stayover_cost": reg_sc,
