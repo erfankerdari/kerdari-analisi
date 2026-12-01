@@ -226,6 +226,95 @@ st.markdown(
         color: #064e3b;
         margin-top: 10px;
     }
+
+    .suite-heading {
+        margin: 28px 0 6px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .suite-sub {
+        margin: 0 0 16px;
+        font-size: 14px;
+        color: #475569;
+    }
+    .suite-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+    .suite-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .suite-card.featured {
+        border: 1.5px solid #5b1929;
+        background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+    }
+    .suite-badge {
+        display: inline-block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        padding: 4px 9px;
+        border-radius: 20px;
+        background: #f1f5f9;
+        color: #334155;
+        margin-bottom: 10px;
+        width: fit-content;
+    }
+    .suite-card.featured .suite-badge {
+        background: #5b1929;
+        color: #ffffff;
+    }
+    .suite-card h4 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        color: #0f172a;
+    }
+    .suite-card p {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.5;
+    }
+    .suite-card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 12.8px;
+        color: #334155;
+        line-height: 1.65;
+    }
+    .corp-footer {
+        margin-top: 40px;
+        padding: 22px 26px;
+        background: #0f172a;
+        color: #cbd5e1;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.65;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+    }
+    .corp-footer strong { color: #ffffff; }
+    .corp-footer .tag {
+        color: #f3d5b5;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
 </style>
 """,
     unsafe_allow_html=True,
@@ -277,6 +366,7 @@ def send_submission_backup_email(
         f"Camere        : {meta_data.get('total_rooms')}\n"
         f"Email cliente : {meta_data.get('email') or 'Non indicata'}\n"
         f"WhatsApp      : {meta_data.get('whatsapp') or 'Non indicato'}\n"
+        f"Moduli richiesti: {', '.join(meta_data.get('modules_of_interest') or []) or 'Controllo Operativo Settimanale'}\n"
         f"File caricato : {original_filename or 'Nessun file allegato'}\n\n"
         f"Parametri Costi:\n"
         f"  Costi fissi settimanali : €{meta_data.get('weekly_fixed')}\n"
@@ -743,6 +833,53 @@ else:
             unsafe_allow_html=True,
         )
 
+    # 2.5 SUITE SERVIZI FP&A (MODULI DISPONIBILI)
+    st.markdown(
+        """
+<div class="suite-heading">🏛️ Suite Servizi FP&amp;A &amp; Advisory Hospitality</div>
+<p class="suite-sub">Oltre al controllo operativo settimanale, Kerdari Analisi affianca le direzioni alberghiere con moduli finanziari su misura secondo standard internazionali del settore.</p>
+<div class="suite-grid">
+  <div class="suite-card featured">
+    <div>
+      <div class="suite-badge">Modulo 1 • Prova Gratuita 2 Sett.</div>
+      <h4>Controllo Operativo Settimanale</h4>
+      <p>Monitoraggio rapido della redditività reale per canale di vendita e copertura dei costi fissi.</p>
+      <ul>
+        <li>Margine netto per camera/notte (Diretto vs. OTA)</li>
+        <li>Impatto commissioni Booking/Expedia &amp; soggiorni brevi</li>
+        <li>Occupazione, ADR, RevPAR &amp; punto di pareggio</li>
+      </ul>
+    </div>
+  </div>
+  <div class="suite-card">
+    <div>
+      <div class="suite-badge">Modulo 2 • Mensile / Trimestrale</div>
+      <h4>Conto Economico Gestionale (USALI)</h4>
+      <p>Riclassificazione professionale del bilancio alberghiero secondo lo standard internazionale <strong>USALI</strong>.</p>
+      <ul>
+        <li>Analisi margini per reparto (Camere, F&amp;B, Housekeeping)</li>
+        <li>Incidenza costo del personale, utenze e manutenzioni</li>
+        <li>Calcolo <strong>GOP</strong> (Gross Operating Profit) &amp; <strong>EBITDA</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="suite-card">
+    <div>
+      <div class="suite-badge">Modulo 3 • Pianificazione Strategica</div>
+      <h4>Cash Flow, Budget &amp; Scenari</h4>
+      <p>Visibilità completa sulla liquidità aziendale per governare la stagionalità toscana senza sorprese.</p>
+      <ul>
+        <li>Previsione flussi di cassa (Cash Flow) a 12 mesi</li>
+        <li>Budget stagionale e simulazione scenari tariffari</li>
+        <li>Reportistica finanziaria pronta per soci e istituti bancari</li>
+      </ul>
+    </div>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
     # 3. BARRA GARANZIA PRIVACY & ANONIMATO
     st.markdown(
         """
@@ -799,6 +936,12 @@ else:
             reg_rooms = r2.number_input("Totale Camere *", 1, 300, 28)
             reg_code = r3.text_input("Scegli un Codice Accesso *", placeholder="es. CAMOLLIA28").strip().upper()
 
+            st.markdown("**Moduli di interesse per la tua struttura (seleziona uno o più):**")
+            mod1, mod2, mod3 = st.columns(3)
+            m_weekly = mod1.checkbox("📊 Controllo Settimanale & Margini OTA", value=True, key="mod_weekly")
+            m_usali = mod2.checkbox("📑 Conto Economico Gestionale (USALI)", value=False, key="mod_usali")
+            m_cashflow = mod3.checkbox("💶 Cash Flow & Budget Stagionale", value=False, key="mod_cashflow")
+
             st.markdown("**Dove desideri ricevere il report PDF? (Puoi selezionare entrambi)**")
             rd1, rd2 = st.columns(2)
             reg_we = rd1.checkbox("📧 Ricevi via Email", value=True, key="reg_we")
@@ -841,12 +984,21 @@ else:
                 elif reg_code in profiles:
                     st.error("Questo Codice Accesso è già in uso. Scegline un altro o accedi dalla scheda 'Clienti Registrati'.")
                 else:
+                    selected_modules = []
+                    if m_weekly:
+                        selected_modules.append("Controllo Settimanale & Margini OTA")
+                    if m_usali:
+                        selected_modules.append("Conto Economico Gestionale (USALI)")
+                    if m_cashflow:
+                        selected_modules.append("Cash Flow & Budget Stagionale")
+
                     profile_data = {
                         "access_code": reg_code,
                         "hotel_name": reg_name.strip(),
                         "total_rooms": int(reg_rooms),
                         "email": reg_email.strip() if reg_we else "",
                         "whatsapp": reg_wa.strip() if reg_ww else "",
+                        "modules_of_interest": selected_modules,
                         "weekly_fixed": reg_wf,
                         "turnover_cost": reg_tc,
                         "stayover_cost": reg_sc,
@@ -968,3 +1120,22 @@ else:
                         send_submission_backup_email(meta_data, file_bytes, uploaded_file.name)
                         st.session_state["submitted_meta"] = meta_data
                         st.rerun()
+
+    # 6. FOOTER ISTITUZIONALE
+    st.markdown(
+        """
+<div class="corp-footer">
+  <div>
+    <div class="tag">Kerdari Analisi • Hospitality FP&amp;A Advisory</div>
+    <strong>Controllo di Gestione, Margini USALI &amp; Pianificazione Finanziaria</strong><br>
+    Sede Operativa: Siena, Toscana • Motore Analitico Proprietario • Dati 100% Riservati
+  </div>
+  <div>
+    <div class="tag">Contatti Diretti Direzione</div>
+    📧 <strong>kerdari.analisi@gmail.com</strong><br>
+    📞 <strong>+39 351 507 1573</strong>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
