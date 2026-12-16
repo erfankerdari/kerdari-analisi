@@ -397,6 +397,41 @@ st.markdown(
     }
     .story-card h4 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
     .story-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.55; }
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background-color: #f8fafc !important;
+        color: #1e293b !important;
+    }
+    .stApp p, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+        color: #1e293b;
+    }
+    .hero-content h1, .hero-content p, .hero-content .scroll-cue,
+    .sample-header h3, .sample-header p,
+    .corp-footer, .corp-footer strong, .corp-footer div {
+        color: #ffffff !important;
+    }
+    .hero-content .eyebrow, .corp-footer .tag {
+        color: #f3d5b5 !important;
+    }
+    .story-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin: 16px 0 22px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    .story-panel h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #5b1929 !important;
+    }
+    .story-panel p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #334155 !important;
+    }
 </style>
 """,
     unsafe_allow_html=True,
@@ -921,10 +956,12 @@ elif st.session_state["active_page"] == "about":
   </div>
 </div>
 
-<div class="suite-heading">La Storia e la Missione di Kerdari Analisi</div>
-<p class="suite-sub" style="line-height: 1.65; font-size: 14.5px;">
-  <strong>Kerdari Analisi</strong> nasce a Siena con un obiettivo concreto: colmare il divario operativo che molte strutture ricettive indipendenti vivono ogni settimana. Da un lato il gestionale (PMS) fotografa occupazione e ricavi lordi; dall&rsquo;altro il commercialista cura giustamente gli adempimenti fiscali e il bilancio annuale. In mezzo mancava uno strumento agile, leggibile in 2 minuti, capace di mostrare alla direzione quanto margine netto resta davvero in cassa dopo commissioni OTA, pulizie di cambio camera, colazioni e costi fissi &mdash; e come preparare il budget e la liquidit&agrave; per la stagione successiva.
-</p>
+<div class="story-panel">
+  <h3>La Storia e la Missione di Kerdari Analisi</h3>
+  <p>
+      <strong>Kerdari Analisi</strong> nasce a Siena con un obiettivo concreto: colmare il divario operativo che molte strutture ricettive indipendenti vivono ogni settimana. Da un lato il gestionale (PMS) fotografa occupazione e ricavi lordi; dall&rsquo;altro il commercialista cura giustamente gli adempimenti fiscali e il bilancio annuale. In mezzo mancava uno strumento agile, leggibile in 2 minuti, capace di mostrare alla direzione quanto margine netto resta davvero in cassa dopo commissioni OTA, pulizie di cambio camera, colazioni e costi fissi &mdash; e come preparare il budget e la liquidit&agrave; per la stagione successiva.
+  </p>
+</div>
 
 <div class="story-grid">
   <div class="story-card">
