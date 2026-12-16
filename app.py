@@ -816,13 +816,13 @@ else:
     )
 
     # 2. ANTEPRIMA REPORT REALE (SHOW, DON'T TELL)
-    with st.expander("📊 Anteprima del Report Settimanale (Caso Studio — Hotel 28 Camere, Siena)", expanded=True):
+    with st.expander("📊 Anteprima del Report Settimanale (Simulazione Illustrativa — Hotel Tipo 28 Camere, Siena)", expanded=True):
         st.markdown(
             """
 <div class="sample-box">
   <div class="sample-header">
     <h3>Report Settimanale Margini &amp; Controllo Operativo — Struttura Indipendente (28 Camere, Siena)</h3>
-    <p>Esempio reale elaborato da Kerdari Analisi | Bassa stagione — 7 giorni</p>
+    <p>Simulazione illustrativa su parametri medi di settore | Bassa stagione — 7 giorni</p>
   </div>
   <div class="sample-kpis">
     <div class="sample-kpi"><div class="lbl">Occupazione &amp; RevPAR</div><div class="v">20.4%</div><div class="s">ADR €104.85 | RevPAR €21.40</div></div>
@@ -876,8 +876,8 @@ else:
   <div class="suite-card">
     <div>
       <div class="suite-badge">Modulo 2 • Mensile / Trimestrale</div>
-      <h4>Conto Economico Gestionale (USALI)</h4>
-      <p>Riclassificazione professionale del bilancio alberghiero secondo lo standard internazionale <strong>USALI</strong>.</p>
+      <h4>Conto Economico Gestionale per Reparto</h4>
+      <p>Analisi chiara della redditività per reparto (Camere, Colazioni, F&amp;B, Personale e Utenze).</p>
       <ul>
         <li>Analisi margini per reparto (Camere, F&amp;B, Housekeeping)</li>
         <li>Incidenza costo del personale, utenze e manutenzioni</li>
@@ -961,7 +961,7 @@ else:
             st.markdown("**Moduli di interesse per la tua struttura (seleziona uno o più):**")
             mod1, mod2, mod3 = st.columns(3)
             m_weekly = mod1.checkbox("📊 Controllo Settimanale & Margini OTA", value=True, key="mod_weekly")
-            m_usali = mod2.checkbox("📑 Conto Economico Gestionale (USALI)", value=False, key="mod_usali")
+            m_usali = mod2.checkbox("📑 Conto Economico Gestionale per Reparto", value=False, key="mod_usali")
             m_cashflow = mod3.checkbox("💶 Cash Flow & Budget Stagionale", value=False, key="mod_cashflow")
 
             st.markdown("**Dove desideri ricevere il report PDF? (Puoi selezionare entrambi)**")
@@ -989,7 +989,7 @@ else:
 
             usali_info = None
             if m_usali:
-                with st.expander("📑 Dettagli per Conto Economico Gestionale (Standard USALI)", expanded=True):
+                with st.expander("📑 Dettagli per Conto Economico Gestionale per Reparto", expanded=True):
                     u1, u2 = st.columns(2)
                     u_depts = u1.multiselect(
                         "Reparti attivi nella struttura",
@@ -1096,7 +1096,7 @@ else:
                     if m_weekly:
                         selected_modules.append("Controllo Settimanale & Margini OTA")
                     if m_usali:
-                        selected_modules.append("Conto Economico Gestionale (USALI)")
+                        selected_modules.append("Conto Economico Gestionale per Reparto")
                     if m_cashflow:
                         selected_modules.append("Cash Flow & Budget Stagionale")
 
@@ -1237,7 +1237,7 @@ else:
 <div class="corp-footer">
   <div>
     <div class="tag">Kerdari Analisi • Hospitality FP&amp;A Advisory</div>
-    <strong>Controllo di Gestione, Margini USALI &amp; Pianificazione Finanziaria</strong><br>
+    <strong>Controllo di Gestione, Margini per Reparto &amp; Pianificazione Finanziaria</strong><br>
     Sede Operativa: Siena, Toscana • Motore Analitico Proprietario • Dati 100% Riservati
   </div>
   <div>
