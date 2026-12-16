@@ -1,4 +1,7 @@
 import io
+
+import base64
+
 import json
 import os
 import smtplib
@@ -353,6 +356,47 @@ st.markdown(
     }
     .founder-info h4 { margin: 0 0 6px; font-size: 17px; color: #0f172a; }
     .founder-info p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.55; }
+    .top-brand {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        color: #5b1929;
+        text-transform: uppercase;
+        padding-top: 6px;
+    }
+    .top-brand span {
+        font-size: 11px;
+        font-weight: 600;
+        color: #64748b;
+        letter-spacing: 0.8px;
+        margin-left: 8px;
+        text-transform: none;
+    }
+    .founder-photo {
+        width: 116px;
+        height: 116px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #5b1929;
+        box-shadow: 0 4px 14px rgba(91, 25, 41, 0.22);
+        flex-shrink: 0;
+    }
+    .story-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 18px 0 26px;
+    }
+    .story-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: 3px solid #5b1929;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .story-card h4 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
+    .story-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.55; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -372,6 +416,15 @@ def load_profiles() -> dict:
 def save_profiles(data: dict) -> None:
     with open(PROFILES_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def get_founder_avatar_html() -> str:
+    photo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "founder.jpg")
+    if os.path.exists(photo_path):
+        with open(photo_path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        return f'<img src="data:image/jpeg;base64,{b64}" class="founder-photo" alt="Erfan Kerdari">'
+    return '<div class="founder-avatar">EK</div>'
 
 
 def send_submission_backup_email(
@@ -498,11 +551,41 @@ RES-004,Checked-Out,2026-12-04,1,1,1,Expedia,98.00,17.64
 profiles = load_profiles()
 is_admin_mode = st.query_params.get("admin") == "true"
 
+if "active_page" not in st.session_state:
+    st.session_state["active_page"] = "portal"
+
+if not is_admin_mode:
+    nav_brand, nav_btn1, nav_btn2 = st.columns([5, 1.8, 1.5])
+    with nav_brand:
+        st.markdown(
+            '<div class="top-brand">KERDARI ANALISI <span>Siena &bull; Hospitality FP&amp;A</span></div>',
+            unsafe_allow_html=True,
+        )
+    with nav_btn1:
+        if st.button(
+            "📊 Portale & Servizi",
+            type="primary" if st.session_state["active_page"] == "portal" else "secondary",
+            use_container_width=True,
+            key="nav_portal",
+        ):
+            st.session_state["active_page"] = "portal"
+            st.rerun()
+    with nav_btn2:
+        if st.button(
+            "👤 Chi Siamo",
+            type="primary" if st.session_state["active_page"] == "about" else "secondary",
+            use_container_width=True,
+            key="nav_about",
+        ):
+            st.session_state["active_page"] = "about"
+            st.rerun()
+
 # ==========================================
 # HERO VIDEO FULL-SCREEN DI BENVENUTO
 # ==========================================
-st.markdown(
-    """
+if is_admin_mode or st.session_state["active_page"] == "portal":
+    st.markdown(
+        """
 <div class="video-hero">
     <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?auto=format&fit=crop&w=1600&q=80">
         <source src="https://videos.pexels.com/video-files/4124024/4124024-hd_1920_1080_25fps.mp4" type="video/mp4">
@@ -516,8 +599,8 @@ st.markdown(
     </div>
 </div>
 """,
-    unsafe_allow_html=True,
-)
+        unsafe_allow_html=True,
+    )
 
 
 # ==============================================================================
@@ -821,6 +904,72 @@ if is_admin_mode:
 
 
 # ==============================================================================
+# MODALITÀ 1B: PAGINA DEDICATA "CHI SIAMO" (Accessibile dalla barra in alto)
+# ==============================================================================
+elif st.session_state["active_page"] == "about":
+    avatar_html = get_founder_avatar_html()
+    st.markdown(
+        f"""
+<div class="founder-card" style="padding: 28px 30px; margin-top: 8px;">
+  {avatar_html}
+  <div class="founder-info">
+    <div class="f-tag">Chi Siamo &bull; Fondatore &amp; Referente Diretto a Siena</div>
+    <h4 style="font-size: 22px; margin-bottom: 8px;">Erfan Kerdari &mdash; Fondatore &amp; Analista Finanziario FP&amp;A</h4>
+    <p style="font-size: 14.5px;">
+      Analista finanziario basato a <strong>Siena</strong>, specializzato in controllo di gestione, analisi della marginalit&agrave; per canale (Diretto vs. OTA) e pianificazione del cash flow per hotel indipendenti e agriturismi boutique in Toscana.
+    </p>
+  </div>
+</div>
+
+<div class="suite-heading">La Storia e la Missione di Kerdari Analisi</div>
+<p class="suite-sub" style="line-height: 1.65; font-size: 14.5px;">
+  <strong>Kerdari Analisi</strong> nasce a Siena con un obiettivo concreto: colmare il divario operativo che molte strutture ricettive indipendenti vivono ogni settimana. Da un lato il gestionale (PMS) fotografa occupazione e ricavi lordi; dall&rsquo;altro il commercialista cura giustamente gli adempimenti fiscali e il bilancio annuale. In mezzo mancava uno strumento agile, leggibile in 2 minuti, capace di mostrare alla direzione quanto margine netto resta davvero in cassa dopo commissioni OTA, pulizie di cambio camera, colazioni e costi fissi &mdash; e come preparare il budget e la liquidit&agrave; per la stagione successiva.
+</p>
+
+<div class="story-grid">
+  <div class="story-card">
+    <h4>1. Chiarezza Operativa in 2 Minuti</h4>
+    <p>Trasformiamo i normali export CSV/Excel del vostro PMS in report sintetici e azionabili, senza installare nuovi software e senza chiedere credenziali del gestionale.</p>
+  </div>
+  <div class="story-card">
+    <h4>2. Complementari al Commercialista</h4>
+    <p>Non tocchiamo contabilit&agrave; ordinaria n&eacute; dichiarazioni fiscali: affianchiamo la direzione (e, se desiderato, lo Studio Commercialista) sul controllo di gestione e sui margini operativi.</p>
+  </div>
+  <div class="story-card">
+    <h4>3. Riservatezza &amp; Presenza Locale</h4>
+    <p>Nessun dato personale degli ospiti richiesto. Ogni analisi &egrave; revisionata personalmente da Erfan Kerdari con disponibilit&agrave; per incontri conoscitivi diretti in struttura tra Siena, Chianti e Toscana.</p>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    c_back, c_sp = st.columns([2, 5])
+    with c_back:
+        if st.button("← Torna al Portale Clienti & Analisi", type="primary", use_container_width=True):
+            st.session_state["active_page"] = "portal"
+            st.rerun()
+
+    st.markdown(
+        """
+<div class="corp-footer">
+  <div>
+    <div class="tag">Kerdari Analisi &bull; Hospitality FP&amp;A Advisory</div>
+    <strong>Controllo di Gestione, Margini per Reparto &amp; Pianificazione Finanziaria</strong><br>
+    Sede Operativa: Siena, Toscana &bull; Motore Analitico Proprietario &bull; Dati 100% Riservati
+  </div>
+  <div>
+    <div class="tag">Contatti Diretti Direzione</div>
+    📧 <strong>kerdari.analisi@gmail.com</strong><br>
+    📞 <strong>+39 351 507 1573</strong>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+
+# ==============================================================================
 # MODALITÀ 2: PORTALE CLIENTE (Landing Executive + Anteprima + Upload Sicuro)
 # ==============================================================================
 else:
@@ -934,21 +1083,6 @@ else:
         <li>Reportistica finanziaria pronta per soci e istituti bancari</li>
       </ul>
     </div>
-  </div>
-</div>
-""",
-        unsafe_allow_html=True,
-    )
-
-    # 2.8 CHI SIAMO / IL FONDATORE
-    st.markdown(
-        """
-<div class="founder-card">
-  <div class="founder-avatar">EK</div>
-  <div class="founder-info">
-    <div class="f-tag">Chi Siamo &bull; Referente Diretto a Siena</div>
-    <h4>Erfan Kerdari &mdash; Fondatore &amp; Analista Finanziario FP&amp;A</h4>
-    <p>Analista finanziario basato a <strong>Siena</strong>, specializzato in controllo di gestione, analisi dei margini per canale (Diretto vs. OTA) e pianificazione cash flow per hotel indipendenti e agriturismi in Toscana. Ogni report &egrave; elaborato e commentato personalmente in modo riservato e complementare al lavoro del vostro commercialista, con disponibilit&agrave; per incontri conoscitivi diretti in struttura.</p>
   </div>
 </div>
 """,
