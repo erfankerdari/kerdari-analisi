@@ -401,8 +401,11 @@ st.markdown(
         background-color: #f8fafc !important;
         color: #1e293b !important;
     }
-    .stApp p, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
-        color: #1e293b;
+    .stButton button[kind="primary"] p {
+        color: #ffffff !important;
+    }
+    .stButton button[kind="secondary"] p {
+        color: #1e293b !important;
     }
     .hero-content h1, .hero-content p, .hero-content .scroll-cue,
     .sample-header h3, .sample-header p,
