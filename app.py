@@ -315,6 +315,44 @@ st.markdown(
         font-weight: 700;
         margin-bottom: 4px;
     }
+    .founder-card {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #5b1929;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin: 18px 0 24px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    .founder-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #43111e 0%, #5b1929 100%);
+        color: #f3d5b5;
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        letter-spacing: 1px;
+    }
+    .founder-info { flex: 1; min-width: 240px; }
+    .founder-info .f-tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #5b1929;
+        margin-bottom: 4px;
+    }
+    .founder-info h4 { margin: 0 0 6px; font-size: 17px; color: #0f172a; }
+    .founder-info p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.55; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -896,6 +934,21 @@ else:
         <li>Reportistica finanziaria pronta per soci e istituti bancari</li>
       </ul>
     </div>
+  </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    # 2.8 CHI SIAMO / IL FONDATORE
+    st.markdown(
+        """
+<div class="founder-card">
+  <div class="founder-avatar">EK</div>
+  <div class="founder-info">
+    <div class="f-tag">Chi Siamo &bull; Referente Diretto a Siena</div>
+    <h4>Erfan Kerdari &mdash; Fondatore &amp; Analista Finanziario FP&amp;A</h4>
+    <p>Analista finanziario basato a <strong>Siena</strong>, specializzato in controllo di gestione, analisi dei margini per canale (Diretto vs. OTA) e pianificazione cash flow per hotel indipendenti e agriturismi in Toscana. Ogni report &egrave; elaborato e commentato personalmente in modo riservato e complementare al lavoro del vostro commercialista, con disponibilit&agrave; per incontri conoscitivi diretti in struttura.</p>
   </div>
 </div>
 """,
