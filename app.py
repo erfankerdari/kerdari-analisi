@@ -588,11 +588,12 @@ RES-004,Checked-Out,2026-12-04,1,1,1,Expedia,98.00,17.64
 
 profiles = load_profiles()
 is_admin_mode = st.query_params.get("admin") == "true"
+is_privacy_mode = st.query_params.get("privacy") == "true"
 
 if "active_page" not in st.session_state:
     st.session_state["active_page"] = "portal"
 
-if not is_admin_mode:
+if not is_admin_mode and not is_privacy_mode:
     nav_brand, nav_btn1, nav_btn2 = st.columns([5, 1.8, 1.5])
     with nav_brand:
         st.markdown(
@@ -644,6 +645,27 @@ if is_admin_mode or st.session_state["active_page"] == "portal":
 # ==============================================================================
 # MODALITÀ 1: AREA ANALISTA RISERVATA (Solo via ?admin=true)
 # ==============================================================================
+if is_privacy_mode:
+    st.markdown(
+        """
+<div class="story-panel">
+  <h3>Informativa sul Trattamento dei Dati Personali (Art. 14 GDPR)</h3>
+  <p><strong>Titolare del trattamento:</strong> Erfan Kerdari &ndash; Kerdari Analisi, Siena (SI), Italia.<br>
+  <strong>Contatto diretto:</strong> kerdari.analisi@gmail.com | Tel: +39 351 507 1573</p>
+  <br>
+  <p><strong>Origine e categorie dei dati:</strong> Gli indirizzi email e i recapiti aziendali contattati per proposte di collaborazione B2B provengono da fonti pubbliche (siti web istituzionali di hotel, agriturismi e studi professionali).</p>
+  <br>
+  <p><strong>Finalit&agrave; e base giuridica:</strong> I dati sono trattati esclusivamente per l&rsquo;invio di comunicazioni informative B2B relative a servizi di controllo di gestione per l&rsquo;hospitality, sulla base del legittimo interesse del Titolare (art. 6, par. 1, lett. f GDPR).</p>
+  <br>
+  <p><strong>Conservazione:</strong> I dati di contatto non seguiti da interazione o risposta sono conservati per un massimo di <strong>12 mesi</strong>. In caso di richiesta di opposizione (&ldquo;STOP&rdquo;), il solo indirizzo email viene mantenuto in una lista permanente di soppressione al solo scopo di evitare futuri invii indesiderati.</p>
+  <br>
+  <p><strong>Diritti dell&rsquo;interessato e reclamo:</strong> In ogni momento &egrave; possibile esercitare i diritti di accesso, rettifica, cancellazione, limitazione e opposizione (artt. 15&ndash;21 GDPR) scrivendo a <strong>kerdari.analisi@gmail.com</strong> oppure rispondendo <strong>STOP</strong> a qualsiasi email. &Egrave; inoltre possibile proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a>).</p>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+    st.stop()
+
 if is_admin_mode:
     st.subheader("🔒 Area Analista Riservata — Kerdari Analisi")
 
