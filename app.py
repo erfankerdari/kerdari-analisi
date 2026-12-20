@@ -650,7 +650,7 @@ if is_privacy_mode:
         """
 <div class="story-panel">
   <h3>Informativa sul Trattamento dei Dati Personali (Art. 14 GDPR)</h3>
-  <p><strong>Titolare del trattamento:</strong> Erfan Kerdari &ndash; Kerdari Analisi, Siena (SI), Italia.<br>
+  <p><strong>Titolare del trattamento:</strong> Erfan Kerdari &ndash; Kerdari Analisi, Strada dei Tufi 3, 53100 Siena (SI), Italia.<br>
   <strong>Contatto diretto:</strong> kerdari.analisi@gmail.com | Tel: +39 351 507 1573</p>
   <br>
   <p><strong>Origine e categorie dei dati:</strong> Gli indirizzi email e i recapiti aziendali contattati per proposte di collaborazione B2B provengono da fonti pubbliche (siti web istituzionali di hotel, agriturismi e studi professionali).</p>
